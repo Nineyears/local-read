@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Principled Reader — 深度阅读平台</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Noto+Serif+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root {
+    /* Dark theme - editorial ink aesthetic */
+    --bg-primary: #0a0a0c;
+    --bg-secondary: #111114;
+    --bg-card: #16161a;
+    --bg-card-hover: #1c1c22;
+    --bg-accent: #1e1e26;
+    --text-primary: #e8e6e3;
+    --text-secondary: #9a9690;
+    --text-muted: #5c5955;
+    --accent: #c9a96e;
+    --accent-dim: #a6894f;
+    --accent-glow: rgba(201, 169, 110, 0.12);
+    --accent-red: #c75c5c;
+    --accent-green: #6dae72;
+    --border: #222228;
+    --border-subtle: #1a1a20;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.5);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.6);
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 14px;
+    --transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  [data-theme="light"] {
+    --bg-primary: #f5f2ed;
+    --bg-secondary: #eceae5;
+    --bg-card: #ffffff;
+    --bg-card-hover: #faf9f7;
+    --bg-accent: #f0ede7;
+    --text-primary: #1a1815;
+    --text-secondary: #6b665e;
+    --text-muted: #a09a90;
+    --accent: #9a7b3f;
+    --accent-dim: #7d6432;
+    --accent-glow: rgba(154, 123, 63, 0.1);
+    --accent-red: #b34545;
+    --accent-green: #4a8a50;
+    --border: #ddd9d0;
+    --border-subtle: #e8e5de;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    font-family: 'Source Sans 3', 'Noto Serif SC', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    min-height: 100vh;
+    transition: background var(--transition), color var(--transition);
+    overflow-x: hidden;
+  }
+
+  /* ═══════════════════════ GRAIN OVERLAY ═══════════════════════ */
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ═══════════════════════ HEADER ═══════════════════════ */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg-primary);
+    border-bottom: 1px solid var(--border-subtle);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    transition: all var(--transition);
+  }
+
+  .site-header.scrolled {
+    box-shadow: var(--shadow-md);
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .site-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .logo-mark {
+    width: 32px;
+    height: 32px;
+    border: 2px solid var(--accent);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    font-size: 16px;
+    color: var(--accent);
+    transform: rotate(-3deg);
+    transition: transform var(--transition);
+  }
+
+  .site-logo:hover .logo-mark { transform: rotate(0deg); }
+
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+  }
+
+  .logo-text span { color: var(--accent); }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .ctrl-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all var(--transition);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.02em;
+  }
+
+  .ctrl-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-glow);
+  }
+
+  .ctrl-btn.active {
+    background: var(--accent);
+    color: var(--bg-primary);
+    border-color: var(--accent);
+  }
+
+  /* ═══════════════════════ MAIN LAYOUT ═══════════════════════ */
+  .app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* ═══════════════════════ LIST VIEW ═══════════════════════ */
+  .list-view { padding: 3rem 0; }
+
+  .list-hero {
+    text-align: center;
+    padding: 2rem 0 4rem;
+    position: relative;
+  }
+
+  .list-hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .list-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .list-hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .list-hero .subtitle {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    max-width: 560px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .articles-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border-subtle);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-top: 3rem;
+    border: 1px solid var(--border);
+  }
+
+  .article-card {
+    background: var(--bg-card);
+    padding: 2rem 2.5rem;
+    cursor: pointer;
+    transition: all var(--transition);
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .article-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity var(--transition);
+  }
+
+  .article-card:hover {
+    background: var(--bg-card-hover);
+  }
+
+  .article-card:hover::before {
+    opacity: 1;
+  }
+
+  .card-content { min-width: 0; }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 0.6rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .meta-author {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .meta-divider {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--text-muted);
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.35;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+    transition: color var(--transition);
+  }
+
+  .article-card:hover .card-title {
+    color: var(--accent);
+  }
+
+  .card-summary {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-tags {
+    display: flex;
+    gap: 6px;
+    margin-top: 0.8rem;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    padding: 2px 8px;
+    border-radius: 3px;
+    background: var(--bg-accent);
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    border: 1px solid var(--border);
+  }
+
+  .card-arrow {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    transition: all var(--transition);
+    flex-shrink: 0;
+  }
+
+  .article-card:hover .card-arrow {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateX(4px);
+  }
+
+  /* ═══════════════════════ ARTICLE VIEW ═══════════════════════ */
+  .article-view {
+    display: none;
+    padding: 2rem 0 5rem;
+  }
+
+  .article-view.active {
+    display: block;
+    animation: fadeIn 0.5s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    padding: 8px 0;
+    margin-bottom: 2rem;
+    transition: color var(--transition);
+    border: none;
+    background: none;
+  }
+
+  .back-btn:hover { color: var(--accent); }
+
+  .article-header {
+    text-align: center;
+    padding: 1rem 0 3rem;
+    max-width: 780px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .article-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  .article-header .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .article-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+    margin-bottom: 1rem;
+  }
+
+  .article-header .summary {
+    font-size: 1.08rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  /* Tab system */
+  .tab-bar {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin: 2.5rem 0 0;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 64px;
+    z-index: 50;
+    background: var(--bg-primary);
+    padding-top: 1rem;
+  }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    padding: 12px 28px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    transition: color var(--transition);
+    letter-spacing: 0.02em;
+  }
+
+  .tab-btn::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform var(--transition);
+  }
+
+  .tab-btn:hover { color: var(--text-primary); }
+
+  .tab-btn.active {
+    color: var(--accent);
+  }
+
+  .tab-btn.active::after {
+    transform: scaleX(1);
+  }
+
+  /* Article content area */
+  .article-body {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2.5rem 0;
+  }
+
+  .article-content {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .article-content.active { display: block; }
+
+  /* Markdown rendered styles */
+  .article-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin: 2.5rem 0 1rem;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  .article-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 2.5rem 0 1rem;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .article-content h3 {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 2rem 0 0.8rem;
+    color: var(--accent);
+  }
+
+  .article-content p {
+    margin-bottom: 1.2rem;
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: var(--text-primary);
+  }
+
+  .article-content strong {
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .article-content em {
+    font-style: italic;
+    color: var(--accent-dim);
+  }
+
+  .article-content blockquote {
+    margin: 1.8rem 0;
+    padding: 1.2rem 1.5rem;
+    border-left: 3px solid var(--accent);
+    background: var(--accent-glow);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-style: italic;
+    color: var(--text-secondary);
+  }
+
+  .article-content blockquote p {
+    margin-bottom: 0;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .article-content blockquote em {
+    color: var(--accent);
+  }
+
+  .article-content ul, .article-content ol {
+    margin: 1rem 0 1.5rem 1.5rem;
+  }
+
+  .article-content li {
+    margin-bottom: 0.5rem;
+    font-size: 1.02rem;
+    line-height: 1.7;
+  }
+
+  .article-content a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: opacity var(--transition);
+  }
+
+  .article-content a:hover { opacity: 0.7; }
+
+  .article-content hr {
+    border: none;
+    height: 1px;
+    background: var(--border);
+    margin: 2.5rem 0;
+  }
+
+  .article-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.9rem;
+    overflow-x: auto;
+    display: block;
+  }
+
+  .article-content thead {
+    background: var(--bg-accent);
+  }
+
+  .article-content th {
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .article-content td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+  }
+
+  .article-content tr:hover td {
+    background: var(--accent-glow);
+  }
+
+  .article-content pre {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.2rem 1.5rem;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  .article-content code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88em;
+    background: var(--bg-accent);
+    padding: 2px 6px;
+    border-radius: 3px;
+    color: var(--accent);
+  }
+
+  .article-content pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+  }
+
+  /* ═══════════════════════ PROGRESS INDICATOR ═══════════════════════ */
+  .reading-progress {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-dim));
+    z-index: 99;
+    transition: width 0.1s linear;
+  }
+
+  /* ═══════════════════════ FOOTER ═══════════════════════ */
+  .site-footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.03em;
+  }
+
+  .site-footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  /* ═══════════════════════ SEARCH ═══════════════════════ */
+  .search-bar {
+    max-width: 480px;
+    margin: 2rem auto 0;
+    position: relative;
+  }
+
+  .search-bar input {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px 16px 12px 42px;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-family: 'Source Sans 3', sans-serif;
+    outline: none;
+    transition: all var(--transition);
+  }
+
+  .search-bar input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+  }
+
+  .search-bar input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+  }
+
+  /* ═══════════════════════ LOADING ═══════════════════════ */
+  .loading-spinner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    gap: 10px;
+  }
+
+  .spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ═══════════════════════ EMPTY STATE ═══════════════════════ */
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text-muted);
+  }
+
+  .empty-state .icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    opacity: 0.3;
+  }
+
+  /* ═══════════════════════ SCROLL TO TOP ═══════════════════════ */
+  .scroll-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all var(--transition);
+    z-index: 50;
+  }
+
+  .scroll-top.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .scroll-top:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* ═══════════════════════ EXPORT MENU ═══════════════════════ */
+  .export-wrapper {
+    position: relative;
+    display: inline-block;
+  }
+
+  .export-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 7px 14px;
+    border-radius: var(--radius-sm);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition);
+    letter-spacing: 0.01em;
+  }
+
+  .export-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-glow);
+  }
+
+  .export-btn svg { flex-shrink: 0; }
+
+  .export-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    min-width: 220px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    z-index: 200;
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: all 0.2s ease;
+    overflow: hidden;
+  }
+
+  .export-dropdown.open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .export-dropdown-section {
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .export-dropdown-section:last-child { border-bottom: none; }
+
+  .export-dropdown-label {
+    padding: 6px 16px 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .export-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 9px 16px;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: left;
+  }
+
+  .export-dropdown-item:hover {
+    background: var(--accent-glow);
+    color: var(--accent);
+  }
+
+  .export-dropdown-item .item-icon {
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.9rem;
+  }
+
+  .export-dropdown-item .item-label {
+    flex: 1;
+  }
+
+  .export-dropdown-item .item-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    background: var(--bg-accent);
+    padding: 1px 6px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+  }
+
+  /* Export step transitions */
+  .export-step {
+    animation: exportStepIn 0.2s ease;
+  }
+
+  @keyframes exportStepIn {
+    from { opacity: 0; transform: translateX(8px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .export-step-back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 16px;
+    background: var(--bg-accent);
+    border: none;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--accent);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .export-step-back:hover {
+    background: var(--accent-glow);
+  }
+
+  .item-chevron {
+    margin-left: auto;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+  }
+
+  .export-dropdown-item:hover .item-chevron {
+    color: var(--accent);
+    transform: translateX(2px);
+  }
+
+  /* Export overlay / toast */
+  .export-toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--bg-card);
+    border: 1px solid var(--accent);
+    color: var(--text-primary);
+    padding: 12px 24px;
+    border-radius: var(--radius-md);
+    font-size: 0.88rem;
+    font-family: 'Source Sans 3', sans-serif;
+    box-shadow: var(--shadow-lg);
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .export-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .export-toast .toast-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  /* ═══════════════════════ RESPONSIVE ═══════════════════════ */
+  @media (max-width: 768px) {
+    .header-inner { padding: 0 1rem; }
+    .app-container { padding: 0 1rem; }
+    .article-card { padding: 1.5rem; grid-template-columns: 1fr; gap: 1rem; }
+    .card-arrow { display: none; }
+    .tab-btn { padding: 10px 16px; font-size: 0.82rem; }
+    .article-body { padding: 1.5rem 0; }
+    .list-hero h1 { font-size: 1.8rem; }
+  }
+
+  @media (max-width: 480px) {
+    .logo-text { display: none; }
+    .ctrl-btn { padding: 5px 8px; font-size: 0.72rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Reading progress bar -->
+<div class="reading-progress" id="readingProgress"></div>
+
+<!-- Header -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="site-logo" onclick="showListView()">
+      <div class="logo-mark">P</div>
+      <div class="logo-text">Principled <span>Reader</span></div>
+    </a>
+    <div class="header-controls">
+      <button class="ctrl-btn" id="themeToggle" onclick="toggleTheme()" title="切换主题">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Main App -->
+<main class="app-container">
+
+  <!-- List View -->
+  <section class="list-view" id="listView">
+    <div class="list-hero">
+      <h1>Deep <em>Reading</em>, Clear Thinking</h1>
+      <p class="subtitle">精选全球顶级思想家的深度文章，提供原文、翻译与独立解读</p>
+      <div class="search-bar">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="searchInput" placeholder="搜索文章标题、作者或关键词..." oninput="filterArticles()">
+      </div>
+    </div>
+    <div class="articles-grid" id="articlesGrid">
+      <div class="loading-spinner"><div class="spinner"></div>Loading articles...</div>
+    </div>
+  </section>
+
+  <!-- Article View -->
+  <section class="article-view" id="articleView">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem">
+      <button class="back-btn" onclick="showListView()" style="margin-bottom:0">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        返回文章列表
+      </button>
+      <div class="export-wrapper">
+        <button class="export-btn" onclick="toggleExportMenu(event)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          导出
+        </button>
+        <div class="export-dropdown" id="exportDropdown">
+          <!-- Step 1: 选择内容范围 -->
+          <div class="export-step" id="exportStep1">
+            <div class="export-dropdown-label">选择导出内容</div>
+            <div class="export-dropdown-section">
+              <button class="export-dropdown-item" onclick="selectExportScope('all', event)">
+                <span class="item-icon">📑</span>
+                <span class="item-label">全部内容</span>
+                <svg class="item-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+              <button class="export-dropdown-item" onclick="selectExportScope('en', event)">
+                <span class="item-icon">🇬🇧</span>
+                <span class="item-label">原文 English</span>
+                <svg class="item-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+              <button class="export-dropdown-item" onclick="selectExportScope('zh', event)">
+                <span class="item-icon">🇨🇳</span>
+                <span class="item-label">中文翻译</span>
+                <svg class="item-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+              <button class="export-dropdown-item" onclick="selectExportScope('analysis', event)">
+                <span class="item-icon">🔍</span>
+                <span class="item-label">深度解读</span>
+                <svg class="item-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+          <!-- Step 2: 选择导出格式 -->
+          <div class="export-step" id="exportStep2" style="display:none">
+            <button class="export-step-back" onclick="backToStep1(event)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              <span id="exportStep2Label">全部内容</span>
+            </button>
+            <div class="export-dropdown-section">
+              <div class="export-dropdown-label">选择格式</div>
+              <button class="export-dropdown-item" onclick="confirmExport('pdf', event)">
+                <span class="item-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </span>
+                <span class="item-label">导出为 PDF</span>
+                <span class="item-badge">PDF</span>
+              </button>
+              <button class="export-dropdown-item" onclick="confirmExport('image', event)">
+                <span class="item-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                </span>
+                <span class="item-label">导出为图片</span>
+                <span class="item-badge">PNG</span>
+              </button>
+              <button class="export-dropdown-item" onclick="confirmExport('md', event)">
+                <span class="item-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </span>
+                <span class="item-label">导出为 Markdown</span>
+                <span class="item-badge">MD</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="article-header" id="articleHeader"></div>
+
+    <div class="tab-bar" id="tabBar">
+      <button class="tab-btn active" data-tab="en" onclick="switchTab('en')">English</button>
+      <button class="tab-btn" data-tab="zh" onclick="switchTab('zh')">中文翻译</button>
+      <button class="tab-btn" data-tab="analysis" onclick="switchTab('analysis')">深度解读</button>
+    </div>
+
+    <div class="article-body">
+      <div class="article-content active" id="content-en">
+        <div class="loading-spinner"><div class="spinner"></div>Loading...</div>
+      </div>
+      <div class="article-content" id="content-zh">
+        <div class="loading-spinner"><div class="spinner"></div>Loading...</div>
+      </div>
+      <div class="article-content" id="content-analysis">
+        <div class="loading-spinner"><div class="spinner"></div>Loading...</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Scroll to top -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<!-- Export toast -->
+<div class="export-toast" id="exportToast">
+  <div class="toast-spinner"></div>
+  <span id="exportToastText">正在导出...</span>
+</div>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <p>Principled Reader &mdash; Built for deep reading & independent thinking</p>
+</footer>
+
+<script>
+  // ═══════════════════════ EMBEDDED FALLBACK DATA ═══════════════════════
+  const EMBEDDED_ARTICLES = [
+    {
+      id: "strait-of-hormuz",
+      title_en: "It All Comes Down to Who Controls the Strait of Hormuz: The \"Final Battle\"",
+      title_zh: "\u5f52\u6839\u7ed3\u5e95\u53d6\u51b3\u4e8e\u8c01\u63a7\u5236\u970d\u5c14\u6728\u5179\u6d77\u5ce1\uff1a\u201c\u6700\u7ec8\u4e4b\u6218\u201d",
+      author: "Ray Dalio",
+      source: "LinkedIn Pulse",
+      date: "2026-03",
+      tags: ["geopolitics", "macro", "empire-cycle", "oil", "middle-east"],
+      folder: "2026-03",
+      files: { en: "strait-of-hormuz-en.md", zh: "strait-of-hormuz-zh.md", analysis: "strait-of-hormuz-analysis.md" },
+      summary_zh: "Dalio \u4ee5 500 \u5e74\u5e1d\u56fd\u5174\u8870\u53f2\u4e3a\u6846\u67b6\uff0c\u8bba\u8bc1\u970d\u5c14\u6728\u5179\u6d77\u5ce1\u63a7\u5236\u6743\u662f\u7f8e\u56fd\u9738\u6743\u5730\u4f4d\u7684\u7ec8\u6781\u6d4b\u8bd5\u2014\u2014\u8d62\u5219\u5de9\u56fa\u7f8e\u5143\u9738\u6743\uff0c\u8f93\u5219\u53ef\u80fd\u91cd\u6f14 1956 \u5e74\u82cf\u4f0a\u58eb\u8fd0\u6cb3\u5371\u673a\u5f0f\u7684\u5e1d\u56fd\u8870\u843d\u3002",
+      summary_en: "Dalio argues that control of the Strait of Hormuz is the ultimate test of U.S. hegemony, drawing parallels with the 1956 Suez Crisis and 500 years of empire cycles."
+    }
+  ];
+
+  // ═══════════════════════ STATE ═══════════════════════
+  let articlesData = [];
+  let currentArticle = null;
+
+  // ═══════════════════════ INIT ═══════════════════════
+  document.addEventListener('DOMContentLoaded', async () => {
+    initTheme();
+    initScrollEffects();
+    await loadArticles();
+  });
+
+  // ═══════════════════════ LOAD ARTICLES ═══════════════════════
+  async function loadArticles() {
+    try {
+      const resp = await fetch('./data/articles.json');
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const data = await resp.json();
+      articlesData = data.articles;
+    } catch (e) {
+      // Fallback: use embedded data (works with file:// protocol)
+      console.log('Fetch failed, using embedded articles data');
+      articlesData = EMBEDDED_ARTICLES;
+    }
+    renderArticleList(articlesData);
+  }
+
+  // ═══════════════════════ RENDER LIST ═══════════════════════
+  function renderArticleList(articles) {
+    const grid = document.getElementById('articlesGrid');
+
+    if (!articles.length) {
+      grid.innerHTML = '<div class="empty-state"><div class="icon">∅</div><p>没有找到匹配的文章</p></div>';
+      return;
+    }
+
+    grid.innerHTML = articles.map(a => `
+      <div class="article-card" onclick="openArticle('${a.id}')">
+        <div class="card-content">
+          <div class="card-meta">
+            <span class="meta-author">${a.author}</span>
+            <span class="meta-divider"></span>
+            <span>${a.source}</span>
+            <span class="meta-divider"></span>
+            <span>${a.date}</span>
+          </div>
+          <h2 class="card-title">${a.title_en}</h2>
+          <p class="card-summary">${a.summary_zh}</p>
+          <div class="card-tags">
+            ${a.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+          </div>
+        </div>
+        <div class="card-arrow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ═══════════════════════ SEARCH ═══════════════════════
+  function filterArticles() {
+    const query = document.getElementById('searchInput').value.toLowerCase();
+    const filtered = articlesData.filter(a =>
+      a.title_en.toLowerCase().includes(query) ||
+      a.title_zh.includes(query) ||
+      a.author.toLowerCase().includes(query) ||
+      a.tags.some(t => t.includes(query)) ||
+      a.summary_zh.includes(query) ||
+      a.summary_en.toLowerCase().includes(query)
+    );
+    renderArticleList(filtered);
+  }
+
+  // ═══════════════════════ OPEN ARTICLE ═══════════════════════
+  async function openArticle(id) {
+    const article = articlesData.find(a => a.id === id);
+    if (!article) return;
+    currentArticle = article;
+
+    // Switch view
+    document.getElementById('listView').style.display = 'none';
+    const articleView = document.getElementById('articleView');
+    articleView.classList.add('active');
+    articleView.style.display = 'block';
+
+    // Render header
+    document.getElementById('articleHeader').innerHTML = `
+      <div class="meta">
+        <span>${article.author}</span>
+        <span class="meta-divider" style="width:3px;height:3px;border-radius:50%;background:var(--text-muted);display:inline-block"></span>
+        <span>${article.source}</span>
+        <span class="meta-divider" style="width:3px;height:3px;border-radius:50%;background:var(--text-muted);display:inline-block"></span>
+        <span>${article.date}</span>
+      </div>
+      <h1>${article.title_en}</h1>
+      <p class="summary">${article.summary_zh}</p>
+    `;
+
+    // Reset tabs
+    switchTab('en');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Load all content
+    await Promise.all([
+      loadContent('en', `./articles/${article.folder}/${article.files.en}`),
+      loadContent('zh', `./articles/${article.folder}/${article.files.zh}`),
+      loadContent('analysis', `./articles/${article.folder}/${article.files.analysis}`)
+    ]);
+  }
+
+  // ═══════════════════════ LOAD MD CONTENT ═══════════════════════
+  async function loadContent(tab, path) {
+    const container = document.getElementById(`content-${tab}`);
+    let md = null;
+
+    // Try fetch first (works under HTTP server)
+    try {
+      const resp = await fetch(path);
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      md = await resp.text();
+    } catch (e) {
+      md = null;
+    }
+
+    // If fetch failed (likely file:// protocol), show helpful message
+    if (!md) {
+      const isFileProtocol = window.location.protocol === 'file:';
+      if (isFileProtocol) {
+        container.innerHTML = `
+          <div class="empty-state" style="padding:3rem 1.5rem">
+            <div class="icon" style="font-size:2rem;margin-bottom:0.8rem">📖</div>
+            <p style="margin-bottom:1rem;color:var(--text-secondary)">文章内容需要通过 HTTP 服务器加载</p>
+            <div style="background:var(--bg-accent);border:1px solid var(--border);border-radius:var(--radius-md);padding:1rem 1.5rem;text-align:left;max-width:480px;margin:0 auto">
+              <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.5rem">在项目目录下运行：</p>
+              <code style="font-size:0.9rem;color:var(--accent);background:none;padding:0">python3 -m http.server 8899</code>
+              <p style="font-size:0.82rem;color:var(--text-muted);margin-top:0.5rem">然后访问 <a href="http://localhost:8899" style="color:var(--accent)">http://localhost:8899</a></p>
+            </div>
+          </div>`;
+      } else {
+        container.innerHTML = '<div class="empty-state"><div class="icon">\u2205</div><p>内容加载失败</p></div>';
+      }
+      return;
+    }
+
+    // Remove the header block (title, author, date, etc.) since we display it separately
+    // Format: # Title\n\nmeta lines...\n\n---\n\nContent
+    const hrIndex = md.indexOf('\n---\n');
+    if (hrIndex > 0 && hrIndex < 600) {
+      md = md.substring(hrIndex + 5).trim();
+    }
+
+    container.innerHTML = marked.parse(md);
+  }
+
+  // ═══════════════════════ TAB SWITCHING ═══════════════════════
+  function switchTab(tab) {
+    // Update buttons
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === tab);
+    });
+    // Update content
+    document.querySelectorAll('.article-content').forEach(el => {
+      el.classList.remove('active');
+    });
+    document.getElementById(`content-${tab}`).classList.add('active');
+  }
+
+  // ═══════════════════════ BACK TO LIST ═══════════════════════
+  function showListView() {
+    document.getElementById('listView').style.display = 'block';
+    const articleView = document.getElementById('articleView');
+    articleView.classList.remove('active');
+    articleView.style.display = 'none';
+    currentArticle = null;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ═══════════════════════ THEME ═══════════════════════
+  function initTheme() {
+    const saved = localStorage.getItem('pr-theme');
+    if (saved === 'light') document.documentElement.setAttribute('data-theme', 'light');
+  }
+
+  function toggleTheme() {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    if (isLight) {
+      document.documentElement.removeAttribute('data-theme');
+      localStorage.setItem('pr-theme', 'dark');
+    } else {
+      document.documentElement.setAttribute('data-theme', 'light');
+      localStorage.setItem('pr-theme', 'light');
+    }
+  }
+
+  // ═══════════════════════ SCROLL EFFECTS ═══════════════════════
+  function initScrollEffects() {
+    const header = document.getElementById('siteHeader');
+    const progress = document.getElementById('readingProgress');
+    const scrollTop = document.getElementById('scrollTop');
+
+    window.addEventListener('scroll', () => {
+      // Header shadow
+      header.classList.toggle('scrolled', window.scrollY > 10);
+
+      // Scroll to top button
+      scrollTop.classList.toggle('visible', window.scrollY > 400);
+
+      // Reading progress
+      if (currentArticle) {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrolled = (window.scrollY / docHeight) * 100;
+        progress.style.width = `${Math.min(scrolled, 100)}%`;
+      } else {
+        progress.style.width = '0%';
+      }
+    });
+  }
+
+  // ═══════════════════════ EXPORT FUNCTIONS ═══════════════════════
+
+  let exportScope = null; // 'all' | 'en' | 'zh' | 'analysis'
+  const SCOPE_LABELS = { all: '全部内容', en: '原文 English', zh: '中文翻译', analysis: '深度解读' };
+
+  // Toggle dropdown — always reset to step 1
+  function toggleExportMenu(e) {
+    e.stopPropagation();
+    const dd = document.getElementById('exportDropdown');
+    const isOpen = dd.classList.contains('open');
+    if (!isOpen) resetToStep1();
+    dd.classList.toggle('open');
+  }
+
+  // Step 1 → Step 2: user picks content scope
+  function selectExportScope(scope, e) {
+    e.stopPropagation();
+    exportScope = scope;
+    document.getElementById('exportStep2Label').textContent = SCOPE_LABELS[scope];
+    document.getElementById('exportStep1').style.display = 'none';
+    const step2 = document.getElementById('exportStep2');
+    step2.style.display = 'block';
+    // Re-trigger animation
+    step2.style.animation = 'none';
+    step2.offsetHeight; // reflow
+    step2.style.animation = '';
+  }
+
+  // Step 2 → Step 1: user clicks back
+  function backToStep1(e) {
+    e.stopPropagation();
+    resetToStep1();
+  }
+
+  function resetToStep1() {
+    exportScope = null;
+    document.getElementById('exportStep1').style.display = 'block';
+    document.getElementById('exportStep2').style.display = 'none';
+  }
+
+  // Step 2 confirm: user picks format, trigger export
+  function confirmExport(format, e) {
+    e.stopPropagation();
+    if (!exportScope) return;
+    document.getElementById('exportDropdown').classList.remove('open');
+    exportAs(exportScope, format);
+  }
+
+  // Close dropdown on outside click
+  document.addEventListener('click', (e) => {
+    const dd = document.getElementById('exportDropdown');
+    if (dd && !e.target.closest('.export-wrapper')) {
+      dd.classList.remove('open');
+      resetToStep1();
+    }
+  });
+
+  // Toast helper
+  function showToast(text, duration) {
+    const toast = document.getElementById('exportToast');
+    const textEl = document.getElementById('exportToastText');
+    const spinner = toast.querySelector('.toast-spinner');
+    textEl.textContent = text;
+    spinner.style.display = duration ? 'none' : 'block';
+    toast.classList.add('show');
+    if (duration) {
+      setTimeout(() => toast.classList.remove('show'), duration);
+    }
+  }
+
+  function hideToast() {
+    document.getElementById('exportToast').classList.remove('show');
+  }
+
+  // ── Tab name mapping
+  const TAB_LABELS = { en: 'English', zh: '中文翻译', analysis: '深度解读' };
+  const TAB_FILE_KEYS = { en: 'en', zh: 'zh', analysis: 'analysis' };
+
+  // ── Main export dispatcher
+  async function exportAs(scope, format) {
+    document.getElementById('exportDropdown').classList.remove('open');
+    if (!currentArticle) return;
+
+    const tabs = scope === 'all' ? ['en', 'zh', 'analysis'] : [scope];
+    const scopeLabel = scope === 'all' ? '全部' : TAB_LABELS[scope];
+
+    if (format === 'md') {
+      await exportMarkdown(tabs, scopeLabel);
+    } else if (format === 'pdf') {
+      await exportPdfOrImage(tabs, scopeLabel, 'pdf');
+    } else if (format === 'image') {
+      await exportPdfOrImage(tabs, scopeLabel, 'image');
+    }
+  }
+
+  // ═══════ MARKDOWN EXPORT ═══════
+  async function exportMarkdown(tabs, scopeLabel) {
+    showToast(`正在导出 ${scopeLabel} Markdown...`);
+    try {
+      const parts = [];
+      for (const tab of tabs) {
+        const fileKey = TAB_FILE_KEYS[tab];
+        const filePath = `./articles/${currentArticle.folder}/${currentArticle.files[fileKey]}`;
+        try {
+          const resp = await fetch(filePath);
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          let md = await resp.text();
+          parts.push(md);
+        } catch (e) {
+          parts.push(`# ${TAB_LABELS[tab]}\n\n> 内容加载失败，请确保通过 HTTP 服务器访问。\n`);
+        }
+      }
+
+      const combined = parts.join('\n\n---\n\n');
+      const blob = new Blob([combined], { type: 'text/markdown;charset=utf-8' });
+      const filename = `${currentArticle.id}-${tabs.join('+')}.md`;
+      downloadBlob(blob, filename);
+      showToast('✓ Markdown 导出完成', 2500);
+    } catch (e) {
+      showToast('✗ 导出失败: ' + e.message, 3000);
+    }
+  }
+
+  // ═══════ PDF / IMAGE EXPORT (optimized for small file size) ═══════
+  async function exportPdfOrImage(tabs, scopeLabel, outputType) {
+    const typeLabel = outputType === 'pdf' ? 'PDF' : '图片';
+    showToast(`正在生成 ${scopeLabel} ${typeLabel}...`);
+
+    try {
+      // Build a temporary render container with article styles
+      const renderBox = document.createElement('div');
+      renderBox.style.cssText = `
+        position: fixed; left: -9999px; top: 0;
+        width: 800px; padding: 48px 56px;
+        background: ${getComputedStyle(document.documentElement).getPropertyValue('--bg-primary').trim()};
+        color: ${getComputedStyle(document.documentElement).getPropertyValue('--text-primary').trim()};
+        font-family: 'Source Sans 3', 'Noto Serif SC', sans-serif;
+        line-height: 1.7; z-index: -1;
+      `;
+
+      // Article header
+      const headerHtml = `
+        <div style="text-align:center;margin-bottom:2.5rem;padding-bottom:2rem;border-bottom:2px solid ${getCssVar('--accent')}">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:${getCssVar('--text-muted')};letter-spacing:0.05em;text-transform:uppercase;margin-bottom:1rem">
+            ${currentArticle.author} · ${currentArticle.source} · ${currentArticle.date}
+          </div>
+          <h1 style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;letter-spacing:-0.03em;line-height:1.25;margin-bottom:0.8rem;color:${getCssVar('--text-primary')}">
+            ${currentArticle.title_en}
+          </h1>
+          <p style="font-size:1rem;color:${getCssVar('--text-secondary')};font-style:italic;line-height:1.7">
+            ${currentArticle.summary_zh}
+          </p>
+        </div>
+      `;
+      renderBox.innerHTML = headerHtml;
+
+      // Render each tab content
+      for (let i = 0; i < tabs.length; i++) {
+        const tab = tabs[i];
+        if (tabs.length > 1) {
+          renderBox.innerHTML += `
+            <div style="margin:2rem 0 1.5rem;padding:0.8rem 0;border-bottom:1px solid ${getCssVar('--border')};display:flex;align-items:center;gap:10px">
+              <span style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:600;color:${getCssVar('--accent')}">${TAB_LABELS[tab]}</span>
+            </div>
+          `;
+        }
+
+        // Get content from the already-loaded DOM
+        const contentEl = document.getElementById(`content-${tab}`);
+        if (contentEl) {
+          const contentClone = contentEl.cloneNode(true);
+          contentClone.style.display = 'block';
+          applyExportStyles(contentClone);
+          renderBox.appendChild(contentClone);
+        }
+
+        if (i < tabs.length - 1) {
+          renderBox.innerHTML += `<hr style="border:none;height:1px;background:${getCssVar('--border')};margin:2.5rem 0">`;
+        }
+      }
+
+      // Footer watermark
+      renderBox.innerHTML += `
+        <div style="margin-top:3rem;padding-top:1.5rem;border-top:1px solid ${getCssVar('--border')};text-align:center;font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:${getCssVar('--text-muted')};letter-spacing:0.03em">
+          Principled Reader · Exported ${new Date().toLocaleDateString('zh-CN')}
+        </div>
+      `;
+
+      document.body.appendChild(renderBox);
+      await new Promise(r => setTimeout(r, 300));
+
+      // ── Optimized: use scale 1.5 instead of 2 (good balance of quality vs size)
+      const RENDER_SCALE = 1.5;
+      const canvas = await html2canvas(renderBox, {
+        scale: RENDER_SCALE,
+        useCORS: true,
+        backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--bg-primary').trim(),
+        width: 800,
+        windowWidth: 800,
+        logging: false
+      });
+
+      document.body.removeChild(renderBox);
+
+      if (outputType === 'image') {
+        // ── Export as JPEG (much smaller than PNG for text-heavy content)
+        canvas.toBlob((blob) => {
+          const filename = `${currentArticle.id}-${tabs.join('+')}.jpg`;
+          downloadBlob(blob, filename);
+          showToast('✓ 图片导出完成', 2500);
+        }, 'image/jpeg', 0.85);
+      } else {
+        // ── PDF: slice canvas per page, embed only the slice (not the full image every time)
+        const { jsPDF } = window.jspdf;
+        const pxWidth = canvas.width;
+        const pxHeight = canvas.height;
+        const pdfWidth = 210; // mm (A4)
+        const pageHeight = 297; // mm (A4)
+        const pxPerMm = pxWidth / pdfWidth;
+        const pageHeightPx = Math.floor(pageHeight * pxPerMm);
+        const totalPages = Math.ceil(pxHeight / pageHeightPx);
+        const JPEG_QUALITY = 0.82;
+
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+        for (let p = 0; p < totalPages; p++) {
+          if (p > 0) doc.addPage();
+
+          // Calculate the slice of canvas for this page
+          const srcY = p * pageHeightPx;
+          const srcH = Math.min(pageHeightPx, pxHeight - srcY);
+          const sliceMmH = srcH / pxPerMm;
+
+          // Create a small canvas for just this page's slice
+          const sliceCanvas = document.createElement('canvas');
+          sliceCanvas.width = pxWidth;
+          sliceCanvas.height = srcH;
+          const ctx = sliceCanvas.getContext('2d');
+          ctx.drawImage(canvas, 0, srcY, pxWidth, srcH, 0, 0, pxWidth, srcH);
+
+          // Convert slice to JPEG (much smaller than PNG)
+          const sliceData = sliceCanvas.toDataURL('image/jpeg', JPEG_QUALITY);
+          doc.addImage(sliceData, 'JPEG', 0, 0, pdfWidth, sliceMmH);
+        }
+
+        doc.save(`${currentArticle.id}-${tabs.join('+')}.pdf`);
+        showToast('✓ PDF 导出完成', 2500);
+      }
+    } catch (e) {
+      console.error('Export error:', e);
+      showToast('✗ 导出失败: ' + e.message, 3000);
+    }
+  }
+
+  // ── Helpers
+  function getCssVar(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  function applyExportStyles(el) {
+    // Ensure block-level display
+    el.style.display = 'block';
+    // Apply key article-content styles for proper rendering
+    el.querySelectorAll('h1').forEach(h => {
+      h.style.fontFamily = "'Playfair Display', serif";
+      h.style.fontSize = '1.9rem';
+      h.style.fontWeight = '700';
+      h.style.margin = '2.5rem 0 1rem';
+      h.style.color = getCssVar('--text-primary');
+    });
+    el.querySelectorAll('h2').forEach(h => {
+      h.style.fontFamily = "'Playfair Display', serif";
+      h.style.fontSize = '1.5rem';
+      h.style.fontWeight = '600';
+      h.style.margin = '2.5rem 0 1rem';
+      h.style.color = getCssVar('--text-primary');
+      h.style.paddingBottom = '0.4rem';
+      h.style.borderBottom = `1px solid ${getCssVar('--border-subtle')}`;
+    });
+    el.querySelectorAll('h3').forEach(h => {
+      h.style.fontFamily = "'Source Sans 3', sans-serif";
+      h.style.fontSize = '1.15rem';
+      h.style.fontWeight = '600';
+      h.style.margin = '2rem 0 0.8rem';
+      h.style.color = getCssVar('--accent');
+    });
+    el.querySelectorAll('p').forEach(p => {
+      p.style.marginBottom = '1.2rem';
+      p.style.fontSize = '1.05rem';
+      p.style.lineHeight = '1.85';
+      p.style.color = getCssVar('--text-primary');
+    });
+    el.querySelectorAll('blockquote').forEach(bq => {
+      bq.style.margin = '1.8rem 0';
+      bq.style.padding = '1.2rem 1.5rem';
+      bq.style.borderLeft = `3px solid ${getCssVar('--accent')}`;
+      bq.style.background = getCssVar('--accent-glow');
+      bq.style.borderRadius = `0 ${getCssVar('--radius-sm')} ${getCssVar('--radius-sm')} 0`;
+      bq.style.fontStyle = 'italic';
+      bq.style.color = getCssVar('--text-secondary');
+    });
+    el.querySelectorAll('table').forEach(t => {
+      t.style.width = '100%';
+      t.style.borderCollapse = 'collapse';
+      t.style.margin = '1.5rem 0';
+      t.style.fontSize = '0.9rem';
+      t.style.display = 'table';
+    });
+    el.querySelectorAll('th').forEach(th => {
+      th.style.padding = '10px 14px';
+      th.style.textAlign = 'left';
+      th.style.fontWeight = '600';
+      th.style.color = getCssVar('--accent');
+      th.style.borderBottom = `2px solid ${getCssVar('--accent')}`;
+      th.style.background = getCssVar('--bg-accent');
+    });
+    el.querySelectorAll('td').forEach(td => {
+      td.style.padding = '10px 14px';
+      td.style.borderBottom = `1px solid ${getCssVar('--border-subtle')}`;
+      td.style.color = getCssVar('--text-secondary');
+    });
+    el.querySelectorAll('pre').forEach(pre => {
+      pre.style.background = getCssVar('--bg-secondary');
+      pre.style.border = `1px solid ${getCssVar('--border')}`;
+      pre.style.borderRadius = getCssVar('--radius-md');
+      pre.style.padding = '1.2rem 1.5rem';
+      pre.style.overflow = 'hidden';
+      pre.style.whiteSpace = 'pre-wrap';
+      pre.style.wordBreak = 'break-word';
+    });
+    el.querySelectorAll('hr').forEach(hr => {
+      hr.style.border = 'none';
+      hr.style.height = '1px';
+      hr.style.background = getCssVar('--border');
+      hr.style.margin = '2.5rem 0';
+    });
+    el.querySelectorAll('li').forEach(li => {
+      li.style.marginBottom = '0.5rem';
+      li.style.fontSize = '1.02rem';
+      li.style.lineHeight = '1.7';
+    });
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+</script>
+
+</body>
+</html>

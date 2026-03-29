@@ -1,0 +1,21 @@
+{
+  "articles": [
+    {
+      "id": "strait-of-hormuz",
+      "title_en": "It All Comes Down to Who Controls the Strait of Hormuz: The \"Final Battle\"",
+      "title_zh": "归根结底取决于谁控制霍尔木兹海峡："最终之战"",
+      "author": "Ray Dalio",
+      "source": "LinkedIn Pulse",
+      "date": "2026-03",
+      "tags": ["geopolitics", "macro", "empire-cycle", "oil", "middle-east"],
+      "folder": "2026-03",
+      "files": {
+        "en": "strait-of-hormuz-en.md",
+        "zh": "strait-of-hormuz-zh.md",
+        "analysis": "strait-of-hormuz-analysis.md"
+      },
+      "summary_zh": "Dalio 以 500 年帝国兴衰史为框架，论证霍尔木兹海峡控制权是美国霸权地位的终极测试——赢则巩固美元霸权，输则可能重演 1956 年苏伊士运河危机式的帝国衰落。",
+      "summary_en": "Dalio argues that control of the Strait of Hormuz is the ultimate test of U.S. hegemony, drawing parallels with the 1956 Suez Crisis and 500 years of empire cycles."
+    }
+  ]
+}
