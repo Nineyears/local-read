@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "model": "claude-sonnet-4-6",
+  "api_key": "<YOUR_API_KEY_HERE>",
+  "base_url": "http://v2.open.venus.oa.com/llmproxy",
+  "temperature": 0.3,
+  "max_tokens": 4096,
+  "retry_count": 2,
+  "retry_delay": 3,
+  "delay_between_articles": 1.0,
+  "auto_process": ["zh", "analysis"]
+}

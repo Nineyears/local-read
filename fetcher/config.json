@@ -1,0 +1,50 @@
+{
+  "sources": {
+    "apollo": {
+      "name": "Apollo Academy",
+      "short": "Apollo",
+      "type": "rss",
+      "url": "https://www.apolloacademy.com/feed/",
+      "list_url": "https://www.apolloacademy.com/the-daily-spark/",
+      "color": "#2563eb",
+      "icon": "📊",
+      "enabled": true,
+      "description": "Apollo首席经济学家Torsten Slok每日单图表深度分析"
+    },
+    "visualcapitalist": {
+      "name": "Visual Capitalist",
+      "short": "VC",
+      "type": "rss",
+      "url": "https://www.visualcapitalist.com/feed/",
+      "color": "#059669",
+      "icon": "📈",
+      "enabled": true,
+      "description": "信息图表驱动的财经新闻，复杂数据一键可视化"
+    },
+    "haver": {
+      "name": "Haver Analytics",
+      "short": "Haver",
+      "type": "scrape",
+      "urls": {
+        "economy_in_brief": "https://www.haver.com/economy-in-brief/",
+        "viewpoints": "https://www.haver.com/viewpoints/"
+      },
+      "article_base": "https://www.haver.com/articles/",
+      "color": "#7c3aed",
+      "icon": "🌍",
+      "enabled": true,
+      "description": "全球经济学家观点聚合，覆盖伦敦、新加坡等金融中心实时分析"
+    }
+  },
+  "fetch": {
+    "default_days": 7,
+    "max_articles_per_source": 5,
+    "output_dir": "../articles",
+    "data_file": "../data/articles.json",
+    "user_agent": "PrincipledReader/1.0 (Financial Article Aggregator)"
+  },
+  "schedule": {
+    "interval_hours": 6,
+    "enabled": false
+  }
+}

@@ -1,13 +1,402 @@
 {
   "articles": [
     {
+      "id": "us-housing-outlook-higher-mortgage-rates-not-helpful",
+      "title_en": "US Housing Outlook: Higher Mortgage Rates Not Helpful",
+      "title_zh": "美国房市展望：高抵押贷款利率无益",
+      "author": "Torsten Slok",
+      "source": "Apollo Academy",
+      "source_key": "apollo",
+      "date": "2026-03-31",
+      "tags": [
+        "economics",
+        "macro",
+        "daily-spark"
+      ],
+      "folder": "2026-03",
+      "files": {
+        "en": "us-housing-outlook-higher-mortgage-rates-not-helpful-en.md",
+        "zh": "us-housing-outlook-higher-mortgage-rates-not-helpful-zh.md",
+        "analysis": "us-housing-outlook-higher-mortgage-rates-not-helpful-analysis.md"
+      },
+      "summary_en": "## US Housing Outlook: Higher Mortgage Rates Not Helpful   Torsten Slok   Apollo Chief Economist   Subscribe to The Daily Spark   In our latest US housing outlook, availablehere,we look at demand and ...",
+      "summary_zh": "阿波罗首席经济学家Torsten Slok发布美国住房展望，指出高房贷利率无益。在最新报告中，我们探讨了市场需求及相关动态。",
+      "url": "https://www.apolloacademy.com/us-housing-outlook-higher-mortgage-rates-not-helpful/",
+      "icon": "📊",
+      "color": "#2563eb"
+    },
+    {
+      "id": "10-year-yields-are-higher-than-they-should-be",
+      "title_en": "10-Year Yields Are Higher Than They Should Be",
+      "title_zh": "10年期收益率高于合理水平",
+      "author": "Torsten Slok",
+      "source": "Apollo Academy",
+      "source_key": "apollo",
+      "date": "2026-03-31",
+      "tags": [
+        "economics",
+        "macro",
+        "daily-spark"
+      ],
+      "folder": "2026-03",
+      "files": {
+        "en": "10-year-yields-are-higher-than-they-should-be-en.md",
+        "zh": "10-year-yields-are-higher-than-they-should-be-zh.md",
+        "analysis": "10-year-yields-are-higher-than-they-should-be-analysis.md"
+      },
+      "summary_en": "## 10-Year Yields Are Higher Than They Should Be   Torsten Slok   Apollo Chief Economist   Subscribe to The Daily Spark   Long-term interest rates are normally driven by Fed expectations.   But a prem...",
+      "summary_zh": "阿波罗首席经济学家Torsten Slok指出，10年期收益率高于合理水平。长期利率通常受美联储预期驱动，但期限溢价……",
+      "url": "https://www.apolloacademy.com/10-year-yields-are-higher-than-they-should-be/",
+      "icon": "📊",
+      "color": "#2563eb"
+    },
+    {
+      "id": "fx-and-rates-converging-again",
+      "title_en": "FX and Rates Converging Again",
+      "title_zh": "外汇与利率再次趋同",
+      "author": "Torsten Slok",
+      "source": "Apollo Academy",
+      "source_key": "apollo",
+      "date": "2026-03-31",
+      "tags": [
+        "economics",
+        "macro",
+        "daily-spark"
+      ],
+      "folder": "2026-03",
+      "files": {
+        "en": "fx-and-rates-converging-again-en.md",
+        "zh": "fx-and-rates-converging-again-zh.md",
+        "analysis": "fx-and-rates-converging-again-analysis.md"
+      },
+      "summary_en": "## FX and Rates Converging Again   Torsten Slok   Apollo Chief Economist   Subscribe to The Daily Spark   Since the trade war began, the dollar has traded weaker than interest-rate differentials would...",
+      "summary_zh": "汇率与利率再次趋同。阿波罗首席经济学家Torsten Slok指出，自贸易战爆发以来，美元走势一直弱于利率差所预示的水平……",
+      "url": "https://www.apolloacademy.com/fx-and-rates-converging-again/",
+      "icon": "📊",
+      "color": "#2563eb"
+    },
+    {
+      "id": "sentiment-destruction-not-demand-destruction",
+      "title_en": "Sentiment Destruction, Not Demand Destruction",
+      "title_zh": "情绪崩塌，而非需求破坏",
+      "author": "Torsten Slok",
+      "source": "Apollo Academy",
+      "source_key": "apollo",
+      "date": "2026-03-31",
+      "tags": [
+        "economics",
+        "macro",
+        "daily-spark"
+      ],
+      "folder": "2026-03",
+      "files": {
+        "en": "sentiment-destruction-not-demand-destruction-en.md",
+        "zh": "sentiment-destruction-not-demand-destruction-zh.md",
+        "analysis": "sentiment-destruction-not-demand-destruction-analysis.md"
+      },
+      "summary_en": "## Sentiment Destruction, Not Demand Destruction   Torsten Slok   Apollo Chief Economist   Subscribe to The Daily Spark   Daily data are starting to show a significant deterioration in inflation expec...",
+      "summary_zh": "阿波罗首席经济学家Torsten Slok撰文指出，当前局势表现为情绪恶化而非需求破坏。每日数据开始显示通胀预期显著恶化。",
+      "url": "https://www.apolloacademy.com/sentiment-destruction-not-demand-destruction/",
+      "icon": "📊",
+      "color": "#2563eb"
+    },
+    {
+      "id": "debt-service-payments-rising",
+      "title_en": "Debt Service Payments Rising",
+      "title_zh": "偿债支出上升",
+      "author": "Torsten Slok",
+      "source": "Apollo Academy",
+      "source_key": "apollo",
+      "date": "2026-03-31",
+      "tags": [
+        "economics",
+        "macro",
+        "daily-spark"
+      ],
+      "folder": "2026-03",
+      "files": {
+        "en": "debt-service-payments-rising-en.md",
+        "zh": "debt-service-payments-rising-zh.md",
+        "analysis": "debt-service-payments-rising-analysis.md"
+      },
+      "summary_en": "## Debt Service Payments Rising   Torsten Slok   Apollo Chief Economist   Subscribe to The Daily Spark   For every five dollars the government receives in tax revenue, one dollar is spent on servicing...",
+      "summary_zh": "阿波罗首席经济学家Torsten Slok指出，债务偿付支出正不断攀升。目前政府每获得5美元税收，便需支出1美元用于偿债。",
+      "url": "https://www.apolloacademy.com/debt-service-payments-rising/",
+      "icon": "📊",
+      "color": "#2563eb"
+    },
+    {
+      "id": "economic-letter-from-asia-consumer-watch",
+      "title_en": "Economic Letter from Asia: Consumer Watch",
+      "title_zh": "亚洲经济通讯：消费者观察",
+      "author": "Haver Analytics",
+      "source": "Haver Analytics",
+      "source_key": "haver",
+      "date": "2026-03-31",
+      "tags": [
+        "economics",
+        "global-macro",
+        "commentary"
+      ],
+      "folder": "2026-03",
+      "files": {
+        "en": "economic-letter-from-asia-consumer-watch-en.md",
+        "zh": "economic-letter-from-asia-consumer-watch-zh.md"
+      },
+      "summary_en": "Tian Yong joined Haver Analytics as an Economist in 2023. Previously, Tian Yong worked as an Economist with Deutsche Bank, covering Emerging Asian economies while also writing on thematic issues withi...",
+      "summary_zh": "田勇于2023年加入Haver Analytics担任经济学家。此前，他曾任职于德意志银行，负责新兴亚洲经济体研究，并撰写相关主题报告。",
+      "url": "https://www.haver.com/articles/economic-letter-from-asia-consumer-watch",
+      "icon": "🌍",
+      "color": "#7c3aed"
+    },
+    {
+      "id": "france-insee-mfg-weakens-as-inflation-expectations-surge",
+      "title_en": "France: INSEE MFG Weakens as Inflation Expectations Surge",
+      "title_zh": "法国：INSEE制造业指数走弱，通胀预期飙升",
+      "author": "Haver Analytics",
+      "source": "Haver Analytics",
+      "source_key": "haver",
+      "date": "2026-03-31",
+      "tags": [
+        "economics",
+        "global-macro",
+        "commentary"
+      ],
+      "folder": "2026-03",
+      "files": {
+        "en": "france-insee-mfg-weakens-as-inflation-expectations-surge-en.md",
+        "zh": "france-insee-mfg-weakens-as-inflation-expectations-surge-zh.md",
+        "analysis": "france-insee-mfg-weakens-as-inflation-expectations-surge-analysis.md"
+      },
+      "summary_en": "Robert A. Brusca is Chief Economist of Fact and Opinion Economics, a consulting firm he founded in Manhattan. He has been an economist on Wall Street for over 25 years. He has visited central banking ...",
+      "summary_zh": "Robert A. Brusca是曼哈顿咨询公司Fact and Opinion Economics的首席经济学家及创始人。他拥有逾25年华尔街经济学家经验，并曾造访多国央行……",
+      "url": "https://www.haver.com/articles/france-insee-mfg-weakens-as-inflation-expectations-surge",
+      "icon": "🌍",
+      "color": "#7c3aed"
+    },
+    {
+      "id": "charts-of-the-week-a-supply-constrained-world-comes-into",
+      "title_en": "Charts of the Week: A Supply-Constrained World Comes into Sharper Focus",
+      "title_zh": "本周图表：供应受限的世界愈发清晰",
+      "author": "Haver Analytics",
+      "source": "Haver Analytics",
+      "source_key": "haver",
+      "date": "2026-03-31",
+      "tags": [
+        "economics",
+        "global-macro",
+        "commentary"
+      ],
+      "folder": "2026-03",
+      "files": {
+        "en": "charts-of-the-week-a-supply-constrained-world-comes-into-en.md",
+        "zh": "charts-of-the-week-a-supply-constrained-world-comes-into-zh.md",
+        "analysis": "charts-of-the-week-a-supply-constrained-world-comes-into-analysis.md"
+      },
+      "summary_en": "Andy Cates joined Haver Analytics as a Senior Economist in 2020.  Andy has more than 25 years of experience forecasting the global economic outlook and in assessing the implications for policy setting...",
+      "summary_zh": "Andy Cates于2020年加入Haver Analytics，担任高级经济学家。他在预测全球经济前景及评估政策制定影响方面拥有逾25年经验。",
+      "url": "https://www.haver.com/articles/charts-of-the-week-a-supply-constrained-world-comes-into-sharper-focus",
+      "icon": "🌍",
+      "color": "#7c3aed"
+    },
+    {
+      "id": "u-s-initial-unemployment-claims-edged-up-in-the-week-of",
+      "title_en": "U.S. Initial Unemployment Claims Edged Up in the Week of March 21",
+      "title_zh": "美国3月21日当周初请失业金人数微升",
+      "author": "Haver Analytics",
+      "source": "Haver Analytics",
+      "source_key": "haver",
+      "date": "2026-03-31",
+      "tags": [
+        "economics",
+        "global-macro",
+        "commentary"
+      ],
+      "folder": "2026-03",
+      "files": {
+        "en": "u-s-initial-unemployment-claims-edged-up-in-the-week-of-en.md",
+        "zh": "u-s-initial-unemployment-claims-edged-up-in-the-week-of-zh.md",
+        "analysis": "u-s-initial-unemployment-claims-edged-up-in-the-week-of-analysis.md"
+      },
+      "summary_en": "Kathleen Stephansen is a Senior Economist for Haver Analytics and an Independent Trustee for the EQAT/VIP/1290 Trust Funds, encompassing the US mutual funds sponsored by the Equitable Life Insurance C...",
+      "summary_zh": "凯瑟琳·斯蒂芬森现任Haver Analytics高级经济学家，兼任EQAT/VIP/1290信托基金独立受托人，该基金涵盖由Equitable人寿保险公司发起的美国共同基金。",
+      "url": "https://www.haver.com/articles/u-s-initial-unemployment-claims-edged-up-in-the-week-of-march-21",
+      "icon": "🌍",
+      "color": "#7c3aed"
+    },
+    {
+      "id": "globally-money-supplies-retain-hot-growth",
+      "title_en": "Globally Money Supplies Retain Hot Growth",
+      "title_zh": "全球货币供应量保持强劲增长",
+      "author": "Haver Analytics",
+      "source": "Haver Analytics",
+      "source_key": "haver",
+      "date": "2026-03-31",
+      "tags": [
+        "economics",
+        "global-macro",
+        "commentary"
+      ],
+      "folder": "2026-03",
+      "files": {
+        "en": "globally-money-supplies-retain-hot-growth-en.md",
+        "zh": "globally-money-supplies-retain-hot-growth-zh.md",
+        "analysis": "globally-money-supplies-retain-hot-growth-analysis.md"
+      },
+      "summary_en": "Robert A. Brusca is Chief Economist of Fact and Opinion Economics, a consulting firm he founded in Manhattan. He has been an economist on Wall Street for over 25 years. He has visited central banking ...",
+      "summary_zh": "Robert A. Brusca是曼哈顿咨询公司Fact and Opinion Economics的创始人兼首席经济学家。他在华尔街拥有超过25年的经济学家从业经验，曾访问考察过多家央行机构。",
+      "url": "https://www.haver.com/articles/globally-money-supplies-retain-hot-growth",
+      "icon": "🌍",
+      "color": "#7c3aed"
+    },
+    {
+      "id": "ranked-where-unemployment-is-highest-in-america",
+      "title_en": "Ranked: Where Unemployment Is Highest in America",
+      "title_zh": "美国失业率最高地区排名",
+      "author": "Gabriel Cohen",
+      "source": "Visual Capitalist",
+      "source_key": "visualcapitalist",
+      "date": "2026-03-30",
+      "tags": [
+        "2024",
+        "visual-data",
+        "california",
+        "infographic",
+        "unemployment",
+        "washington d.c."
+      ],
+      "folder": "2026-03",
+      "files": {
+        "en": "ranked-where-unemployment-is-highest-in-america-en.md",
+        "zh": "ranked-where-unemployment-is-highest-in-america-zh.md",
+        "analysis": "ranked-where-unemployment-is-highest-in-america-analysis.md"
+      },
+      "summary_en": "See more visuals like this on the  Voronoi  app.  Use This Visualization  Ranked: Where Unemployment Is Highest in America  See visuals like this from many other data creators on our  Voronoi app  . D...",
+      "summary_zh": "本可视化图表展示了美国失业率最高的地区排名。更多数据创作者的精彩图表，请访问Voronoi应用。",
+      "url": "https://www.visualcapitalist.com/ranked-us-states-by-unemployment/",
+      "icon": "📈",
+      "color": "#059669"
+    },
+    {
+      "id": "ranked-gdp-per-capita-growth-in-major-economies-2000-2026",
+      "title_en": "Ranked: GDP Per Capita Growth in Major Economies (2000–2026)",
+      "title_zh": "Ranked: GDP Per Capita Growth in Major Economies (2000–2026)",
+      "author": "Dorothy Neufeld",
+      "source": "Visual Capitalist",
+      "source_key": "visualcapitalist",
+      "date": "2026-03-30",
+      "tags": [
+        "u.s. gdp per capita",
+        "income growth",
+        "visual-data",
+        "south korea",
+        "infographic",
+        "gdp per capita"
+      ],
+      "folder": "2026-03",
+      "files": {
+        "en": "ranked-gdp-per-capita-growth-in-major-economies-2000-2026-en.md",
+        "zh": "ranked-gdp-per-capita-growth-in-major-economies-2000-2026-zh.md"
+      },
+      "summary_en": "See more visualizations like this on the  Voronoi  app.  Use This Visualization  GDP Per Capita Growth in Major Economies (2000–2026)  See visuals like this from many other data creators on our  Voron...",
+      "summary_zh": "",
+      "url": "https://www.visualcapitalist.com/ranked-the-worlds-biggest-economies-by-gdp-per-capita-growth-2000-2026/",
+      "icon": "📈",
+      "color": "#059669"
+    },
+    {
+      "id": "charted-the-global-stock-selloff-as-oil-fears-rise",
+      "title_en": "Charted: The Global Stock Selloff as Oil Fears Rise",
+      "title_zh": "Charted: The Global Stock Selloff as Oil Fears Rise",
+      "author": "Nick Routley",
+      "source": "Visual Capitalist",
+      "source_key": "visualcapitalist",
+      "date": "2026-03-30",
+      "tags": [
+        "markets",
+        "iran war",
+        "energy crisis",
+        "visual-data",
+        "infographic",
+        "oil prices"
+      ],
+      "folder": "2026-03",
+      "files": {
+        "en": "charted-the-global-stock-selloff-as-oil-fears-rise-en.md"
+      },
+      "summary_en": "Use This Visualization  Charted: The Global Stock Selloff as Oil Fears Rise  Key Takeaways  Major global stock indexes have fallen between 5% and 10% over the past month as war rattles the Middle East...",
+      "summary_zh": "",
+      "url": "https://www.visualcapitalist.com/rocky-month-for-global-stock-indexes/",
+      "icon": "📈",
+      "color": "#059669"
+    },
+    {
+      "id": "mapped-europe-s-unemployment-rates-in-2026",
+      "title_en": "Mapped: Europe’s Unemployment Rates in 2026",
+      "title_zh": "Mapped: Europe’s Unemployment Rates in 2026",
+      "author": "Gabriel Cohen",
+      "source": "Visual Capitalist",
+      "source_key": "visualcapitalist",
+      "date": "2026-03-30",
+      "tags": [
+        "italy",
+        "visual-data",
+        "unemployment",
+        "infographic",
+        "2026",
+        "spain"
+      ],
+      "folder": "2026-03",
+      "files": {
+        "en": "mapped-europe-s-unemployment-rates-in-2026-en.md",
+        "zh": "mapped-europe-s-unemployment-rates-in-2026-zh.md"
+      },
+      "summary_en": "See more visuals like this on the  Voronoi  app.  Use This Visualization  Mapped: Europe’s Unemployment Rates in 2026  See visuals like this from many other data creators on our  Voronoi app  . Downlo...",
+      "summary_zh": "",
+      "url": "https://www.visualcapitalist.com/mapped-unemployment-in-europe-in-2026/",
+      "icon": "📈",
+      "color": "#059669"
+    },
+    {
+      "id": "ranked-the-highest-grossing-films-in-history",
+      "title_en": "Ranked: The Highest-Grossing Films in History",
+      "title_zh": "Ranked: The Highest-Grossing Films in History",
+      "author": "Gabriel Cohen",
+      "source": "Visual Capitalist",
+      "source_key": "visualcapitalist",
+      "date": "2026-03-29",
+      "tags": [
+        "business",
+        "cinema",
+        "avengers",
+        "disney",
+        "films",
+        "visual-data"
+      ],
+      "folder": "2026-03",
+      "files": {
+        "en": "ranked-the-highest-grossing-films-in-history-en.md"
+      },
+      "summary_en": "See more visuals like this on the  Voronoi  app.  Use This Visualization  Ranked: The Highest-Grossing Films in History  See visuals like this from many other data creators on our  Voronoi app  . Down...",
+      "summary_zh": "",
+      "url": "https://www.visualcapitalist.com/ranked-the-highest-grossing-films-in-history/",
+      "icon": "📈",
+      "color": "#059669"
+    },
+    {
       "id": "strait-of-hormuz",
-      "title_en": "It All Comes Down to Who Controls the Strait of Hormuz: The \"Final Battle\"",
-      "title_zh": "归根结底取决于谁控制霍尔木兹海峡："最终之战"",
+      "title_en": "It All Comes Down to Who Controls the Strait of Hormuz: The 'Final Battle'",
+      "title_zh": "归根结底取决于谁控制霍尔木兹海峡：'最终之战'",
       "author": "Ray Dalio",
       "source": "LinkedIn Pulse",
       "date": "2026-03",
-      "tags": ["geopolitics", "macro", "empire-cycle", "oil", "middle-east"],
+      "tags": [
+        "geopolitics",
+        "macro",
+        "empire-cycle",
+        "oil",
+        "middle-east"
+      ],
       "folder": "2026-03",
       "files": {
         "en": "strait-of-hormuz-en.md",
