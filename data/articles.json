@@ -141,7 +141,8 @@
       "folder": "2026-03",
       "files": {
         "en": "economic-letter-from-asia-consumer-watch-en.md",
-        "zh": "economic-letter-from-asia-consumer-watch-zh.md"
+        "zh": "economic-letter-from-asia-consumer-watch-zh.md",
+        "analysis": "economic-letter-from-asia-consumer-watch-analysis.md"
       },
       "summary_en": "Tian Yong joined Haver Analytics as an Economist in 2023. Previously, Tian Yong worked as an Economist with Deutsche Bank, covering Emerging Asian economies while also writing on thematic issues withi...",
       "summary_zh": "田勇于2023年加入Haver Analytics担任经济学家。此前，他曾任职于德意志银行，负责新兴亚洲经济体研究，并撰写相关主题报告。",
@@ -280,7 +281,7 @@
     {
       "id": "ranked-gdp-per-capita-growth-in-major-economies-2000-2026",
       "title_en": "Ranked: GDP Per Capita Growth in Major Economies (2000–2026)",
-      "title_zh": "Ranked: GDP Per Capita Growth in Major Economies (2000–2026)",
+      "title_zh": "主要经济体人均GDP增长排名（2000–2026）",
       "author": "Dorothy Neufeld",
       "source": "Visual Capitalist",
       "source_key": "visualcapitalist",
@@ -296,10 +297,11 @@
       "folder": "2026-03",
       "files": {
         "en": "ranked-gdp-per-capita-growth-in-major-economies-2000-2026-en.md",
-        "zh": "ranked-gdp-per-capita-growth-in-major-economies-2000-2026-zh.md"
+        "zh": "ranked-gdp-per-capita-growth-in-major-economies-2000-2026-zh.md",
+        "analysis": "ranked-gdp-per-capita-growth-in-major-economies-2000-2026-analysis.md"
       },
       "summary_en": "See more visualizations like this on the  Voronoi  app.  Use This Visualization  GDP Per Capita Growth in Major Economies (2000–2026)  See visuals like this from many other data creators on our  Voron...",
-      "summary_zh": "",
+      "summary_zh": "请在 Voronoi 应用查看更多此类可视化图表。使用此图表：主要经济体人均GDP增长（2000–2026年）。在 Voronoi 平台浏览更多数据创作者的类似作品。",
       "url": "https://www.visualcapitalist.com/ranked-the-worlds-biggest-economies-by-gdp-per-capita-growth-2000-2026/",
       "icon": "📈",
       "color": "#059669"
@@ -307,7 +309,7 @@
     {
       "id": "charted-the-global-stock-selloff-as-oil-fears-rise",
       "title_en": "Charted: The Global Stock Selloff as Oil Fears Rise",
-      "title_zh": "Charted: The Global Stock Selloff as Oil Fears Rise",
+      "title_zh": "图表：随着石油担忧加剧，全球股市遭遇抛售",
       "author": "Nick Routley",
       "source": "Visual Capitalist",
       "source_key": "visualcapitalist",
@@ -322,10 +324,12 @@
       ],
       "folder": "2026-03",
       "files": {
-        "en": "charted-the-global-stock-selloff-as-oil-fears-rise-en.md"
+        "en": "charted-the-global-stock-selloff-as-oil-fears-rise-en.md",
+        "analysis": "charted-the-global-stock-selloff-as-oil-fears-rise-analysis.md",
+        "zh": "charted-the-global-stock-selloff-as-oil-fears-rise-zh.md"
       },
       "summary_en": "Use This Visualization  Charted: The Global Stock Selloff as Oil Fears Rise  Key Takeaways  Major global stock indexes have fallen between 5% and 10% over the past month as war rattles the Middle East...",
-      "summary_zh": "",
+      "summary_zh": "主要全球股指在过去一个月中下跌了5%至10%，中东地缘政治紧张局势加剧了市场波动。能源市场动荡——尤其是围绕霍尔木兹海峡的局势——成为波动的核心驱动因素。",
       "url": "https://www.visualcapitalist.com/rocky-month-for-global-stock-indexes/",
       "icon": "📈",
       "color": "#059669"
@@ -333,7 +337,7 @@
     {
       "id": "mapped-europe-s-unemployment-rates-in-2026",
       "title_en": "Mapped: Europe’s Unemployment Rates in 2026",
-      "title_zh": "Mapped: Europe’s Unemployment Rates in 2026",
+      "title_zh": "2026年欧洲失业率分布图",
       "author": "Gabriel Cohen",
       "source": "Visual Capitalist",
       "source_key": "visualcapitalist",
@@ -349,10 +353,11 @@
       "folder": "2026-03",
       "files": {
         "en": "mapped-europe-s-unemployment-rates-in-2026-en.md",
-        "zh": "mapped-europe-s-unemployment-rates-in-2026-zh.md"
+        "zh": "mapped-europe-s-unemployment-rates-in-2026-zh.md",
+        "analysis": "mapped-europe-s-unemployment-rates-in-2026-analysis.md"
       },
       "summary_en": "See more visuals like this on the  Voronoi  app.  Use This Visualization  Mapped: Europe’s Unemployment Rates in 2026  See visuals like this from many other data creators on our  Voronoi app  . Downlo...",
-      "summary_zh": "",
+      "summary_zh": "请在Voronoi应用中查看更多此类可视化内容。本图展示了2026年欧洲失业率分布地图。该平台汇聚众多数据创作者的作品，欢迎下载使用。",
       "url": "https://www.visualcapitalist.com/mapped-unemployment-in-europe-in-2026/",
       "icon": "📈",
       "color": "#059669"
@@ -360,7 +365,7 @@
     {
       "id": "ranked-the-highest-grossing-films-in-history",
       "title_en": "Ranked: The Highest-Grossing Films in History",
-      "title_zh": "Ranked: The Highest-Grossing Films in History",
+      "title_zh": "影史票房最高电影排行榜",
       "author": "Gabriel Cohen",
       "source": "Visual Capitalist",
       "source_key": "visualcapitalist",
@@ -375,10 +380,12 @@
       ],
       "folder": "2026-03",
       "files": {
-        "en": "ranked-the-highest-grossing-films-in-history-en.md"
+        "en": "ranked-the-highest-grossing-films-in-history-en.md",
+        "zh": "ranked-the-highest-grossing-films-in-history-zh.md",
+        "analysis": "ranked-the-highest-grossing-films-in-history-analysis.md"
       },
       "summary_en": "See more visuals like this on the  Voronoi  app.  Use This Visualization  Ranked: The Highest-Grossing Films in History  See visuals like this from many other data creators on our  Voronoi app  . Down...",
-      "summary_zh": "",
+      "summary_zh": "请在Voronoi应用查看更多类似图表。本期可视化主题为“影史票房最高的电影排行榜”。欢迎浏览Voronoi应用，发现更多数据创作者的精彩图表。",
       "url": "https://www.visualcapitalist.com/ranked-the-highest-grossing-films-in-history/",
       "icon": "📈",
       "color": "#059669"

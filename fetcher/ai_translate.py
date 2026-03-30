@@ -177,7 +177,12 @@ class LLMClient:
                     temperature=self.temperature,
                     max_tokens=self.max_tokens,
                 )
-                return resp.choices[0].message.content.strip()
+                content = resp.choices[0].message.content
+                if content is None:
+                    # 模型可能因内容审查拒绝返回
+                    refusal = getattr(resp.choices[0].message, "refusal", None)
+                    raise ValueError(f"模型返回空内容 (refusal={refusal})")
+                return content.strip()
             except Exception as e:
                 log_warn(f"  LLM 调用失败 (尝试 {attempt}/{self.retry_count}): {e}")
                 if attempt < self.retry_count:
