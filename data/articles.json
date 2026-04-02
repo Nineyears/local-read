@@ -1,6 +1,106 @@
 {
   "articles": [
     {
+      "id": "brent-in-backwardation-natural-gas-in-contango",
+      "title_en": "Brent in Backwardation, Natural Gas in Contango",
+      "title_zh": "布伦特现货升水，天然气现货贴水。",
+      "author": "Torsten Slok",
+      "source": "Apollo Academy",
+      "source_key": "apollo",
+      "date": "2026-04-01",
+      "tags": [
+        "economics",
+        "macro",
+        "daily-spark"
+      ],
+      "folder": "2026-04",
+      "files": {
+        "en": "brent-in-backwardation-natural-gas-in-contango-en.md",
+        "zh": "brent-in-backwardation-natural-gas-in-contango-zh.md",
+        "analysis": "brent-in-backwardation-natural-gas-in-contango-analysis.md"
+      },
+      "summary_en": "## Brent in Backwardation, Natural Gas in Contango   Torsten Slok   Apollo Chief Economist   Subscribe to The Daily Spark   Oil markets are signaling near-term stress while natural gas markets are sig...",
+      "summary_zh": "阿波罗首席经济学家Torsten Slok指出，布伦特原油呈现现货升水，预示石油市场面临短期压力；而天然气市场呈现期货升水，反映市场预期差异。",
+      "url": "https://www.apolloacademy.com/brent-in-backwardation-natural-gas-in-contango/",
+      "icon": "📊",
+      "color": "#2563eb"
+    },
+    {
+      "id": "u-s-jolts-openings-and-hiring-fell-in-february",
+      "title_en": "U.S. JOLTS: Openings and Hiring Fell in February",
+      "title_zh": "美国2月JOLTS：职位空缺与招聘人数下降",
+      "author": "Haver Analytics",
+      "source": "Haver Analytics",
+      "source_key": "haver",
+      "date": "2026-04-01",
+      "tags": [
+        "economics",
+        "global-macro",
+        "commentary"
+      ],
+      "folder": "2026-04",
+      "files": {
+        "en": "u-s-jolts-openings-and-hiring-fell-in-february-en.md",
+        "zh": "u-s-jolts-openings-and-hiring-fell-in-february-zh.md",
+        "analysis": "u-s-jolts-openings-and-hiring-fell-in-february-analysis.md"
+      },
+      "summary_en": "Sandy Batten has more than 30 years of experience analyzing industrial economies and financial markets and a wide range of experience across the financial services sector, government, and academia. Â ...",
+      "summary_zh": "Sandy Batten拥有逾30年分析工业经济与金融市场的经验，在金融服务、政府及学术界拥有广泛阅历。",
+      "url": "https://www.haver.com/articles/u-s-jolts-openings-and-hiring-fell-in-february",
+      "icon": "🌍",
+      "color": "#7c3aed"
+    },
+    {
+      "id": "u-s-fhfa-house-price-growth-continues-to-decelerate-in",
+      "title_en": "U.S. FHFA House Price Growth Continues to Decelerate in January",
+      "title_zh": "美国1月FHFA房价涨幅持续放缓",
+      "author": "Haver Analytics",
+      "source": "Haver Analytics",
+      "source_key": "haver",
+      "date": "2026-04-01",
+      "tags": [
+        "economics",
+        "global-macro",
+        "commentary"
+      ],
+      "folder": "2026-04",
+      "files": {
+        "en": "u-s-fhfa-house-price-growth-continues-to-decelerate-in-en.md",
+        "zh": "u-s-fhfa-house-price-growth-continues-to-decelerate-in-zh.md",
+        "analysis": "u-s-fhfa-house-price-growth-continues-to-decelerate-in-analysis.md"
+      },
+      "summary_en": "Winnie Tapasanun has been working for Haver Analytics since 2013. She has 20+ years of working in the financial services industry. As Vice President and Economic Analyst at Globicus International, Inc...",
+      "summary_zh": "Winnie Tapasanun 自2013年起任职于 Haver Analytics，拥有逾20年金融服务行业经验。曾任 Globicus International, Inc. 副总裁兼经济分析师。",
+      "url": "https://www.haver.com/articles/u-s-fhfa-house-price-growth-continues-to-decelerate-in-january",
+      "icon": "🌍",
+      "color": "#7c3aed"
+    },
+    {
+      "id": "texas-general-business-activity-slightly-negative-in-march",
+      "title_en": "Texas General Business Activity Slightly Negative in March Amid Uncertainty; Expectations Still Positive",
+      "title_zh": "受不确定性影响，德克萨斯州3月总体商业活动略显负面；预期依然向好。",
+      "author": "Haver Analytics",
+      "source": "Haver Analytics",
+      "source_key": "haver",
+      "date": "2026-04-01",
+      "tags": [
+        "economics",
+        "global-macro",
+        "commentary"
+      ],
+      "folder": "2026-04",
+      "files": {
+        "en": "texas-general-business-activity-slightly-negative-in-march-en.md",
+        "zh": "texas-general-business-activity-slightly-negative-in-march-zh.md",
+        "analysis": "texas-general-business-activity-slightly-negative-in-march-analysis.md"
+      },
+      "summary_en": "Winnie Tapasanun has been working for Haver Analytics since 2013. She has 20+ years of working in the financial services industry. As Vice President and Economic Analyst at Globicus International, Inc...",
+      "summary_zh": "Winnie Tapasanun自2013年起任职于Haver Analytics，拥有逾20年金融服务业经验。作为Globicus International, Inc.副总裁兼经济分析师……",
+      "url": "https://www.haver.com/articles/texas-general-business-activity-slightly-negative-in-march-amid-uncertainty-expectations-still-positive",
+      "icon": "🌍",
+      "color": "#7c3aed"
+    },
+    {
       "id": "us-housing-outlook-higher-mortgage-rates-not-helpful",
       "title_en": "US Housing Outlook: Higher Mortgage Rates Not Helpful",
       "title_zh": "美国房市展望：高抵押贷款利率无益",
@@ -251,6 +351,88 @@
       "color": "#7c3aed"
     },
     {
+      "id": "ranked-the-fastest-growing-major-economies-in-2025-2026",
+      "title_en": "Ranked: The Fastest-Growing Major Economies in 2025 & 2026",
+      "title_zh": "2025与2026年增长最快的主要经济体排名",
+      "author": "Julia Wendling",
+      "source": "Visual Capitalist",
+      "source_key": "visualcapitalist",
+      "date": "2026-03-31",
+      "tags": [
+        "hinrich foundation",
+        "2026",
+        "visual-data",
+        "india",
+        "economy",
+        "emerging markets"
+      ],
+      "folder": "2026-03",
+      "files": {
+        "en": "ranked-the-fastest-growing-major-economies-in-2025-2026-en.md",
+        "analysis": "ranked-the-fastest-growing-major-economies-in-2025-2026-analysis.md",
+        "zh": "ranked-the-fastest-growing-major-economies-in-2025-2026-zh.md"
+      },
+      "summary_en": "Published  8 minutes ago  on  March 31, 2026  By  Julia Wendling  Graphics & Design  Jennifer West  Twitter  Facebook  LinkedIn  Reddit  Pinterest  Email  The following content is sponsored by  Hinric...",
+      "summary_zh": "本文于2026年3月31日发布，作者Julia Wendling，图形设计Jennifer West。以下内容由Hinric赞助。",
+      "url": "https://www.visualcapitalist.com/sp/hf07-fastest-growing-economies-2025-2026/",
+      "icon": "📈",
+      "color": "#059669"
+    },
+    {
+      "id": "ranked-where-china-has-invested-most-in-the-last-20-years",
+      "title_en": "Ranked: Where China Has Invested Most in the Last 20 Years",
+      "title_zh": "排名：过去20年中国投资最多的地区",
+      "author": "Gabriel Cohen",
+      "source": "Visual Capitalist",
+      "source_key": "visualcapitalist",
+      "date": "2026-03-31",
+      "tags": [
+        "china",
+        "visual-data",
+        "canada",
+        "fdi",
+        "economy",
+        "foreign direct investment"
+      ],
+      "folder": "2026-03",
+      "files": {
+        "en": "ranked-where-china-has-invested-most-in-the-last-20-years-en.md",
+        "analysis": "ranked-where-china-has-invested-most-in-the-last-20-years-analysis.md"
+      },
+      "summary_en": "See more visuals like this on the  Voronoi  app.  Use This Visualization  Where China Has Invested Most in the Last 20 Years  See visuals like this from many other data creators on our  Voronoi app  ....",
+      "summary_zh": "欲查看更多此类可视化图表，请前往Voronoi应用。本图表展示了过去20年中国投资最多的地区。Voronoi应用汇聚了众多数据创作者的精彩内容，欢迎探索。",
+      "url": "https://www.visualcapitalist.com/china-invested-most-in-last-20-years/",
+      "icon": "📈",
+      "color": "#059669"
+    },
+    {
+      "id": "mapped-each-state-s-share-of-total-u-s-exports",
+      "title_en": "Mapped: Each State’s Share of Total U.S. Exports",
+      "title_zh": "图解：美国各州出口份额占比",
+      "author": "Dorothy Neufeld",
+      "source": "Visual Capitalist",
+      "source_key": "visualcapitalist",
+      "date": "2026-03-31",
+      "tags": [
+        "visual-data",
+        "united states",
+        "economy",
+        "louisiana",
+        "oil",
+        "california"
+      ],
+      "folder": "2026-03",
+      "files": {
+        "en": "mapped-each-state-s-share-of-total-u-s-exports-en.md",
+        "analysis": "mapped-each-state-s-share-of-total-u-s-exports-analysis.md"
+      },
+      "summary_en": "See more visualizations like this on the  Voronoi  app.  Use This Visualization  Mapped: Each State’s Share of Total U.S. Exports  See visuals like this from many other data creators on our  Voronoi a...",
+      "summary_zh": "请在Voronoi应用查看更多此类可视化。本图表展示了美国各州出口总额占比地图。欢迎在Voronoi平台浏览其他数据创作者的类似图表。",
+      "url": "https://www.visualcapitalist.com/map-u-s-states-share-of-total-exports/",
+      "icon": "📈",
+      "color": "#059669"
+    },
+    {
       "id": "ranked-where-unemployment-is-highest-in-america",
       "title_en": "Ranked: Where Unemployment Is Highest in America",
       "title_zh": "美国失业率最高地区排名",
@@ -363,6 +545,34 @@
       "color": "#059669"
     },
     {
+      "id": "ranked-the-countries-with-the-most-data-centers",
+      "title_en": "Ranked: The Countries With the Most Data Centers",
+      "title_zh": "数据中心数量最多的国家排名",
+      "author": "Tasmin Lockwood",
+      "source": "Visual Capitalist",
+      "source_key": "visualcapitalist",
+      "date": "2026-03-30",
+      "tags": [
+        "business",
+        "technology",
+        "visual-data",
+        "united states",
+        "artificial intelligence",
+        "ranking"
+      ],
+      "folder": "2026-03",
+      "files": {
+        "en": "ranked-the-countries-with-the-most-data-centers-en.md",
+        "analysis": "ranked-the-countries-with-the-most-data-centers-analysis.md",
+        "zh": "ranked-the-countries-with-the-most-data-centers-zh.md"
+      },
+      "summary_en": "Click to view  this graphic in higher-resolution.  Ranked: The Countries With the Most Data Centers  See visuals like this from many other data creators on our  Voronoi app  . Download it for free on ...",
+      "summary_zh": "点击查看高分辨率图表。本图排名了数据中心数量最多的国家。欢迎下载Voronoi应用，免费浏览更多数据创作者的类似图表。",
+      "url": "https://www.visualcapitalist.com/ranked-the-countries-with-the-most-data-centers/",
+      "icon": "📈",
+      "color": "#059669"
+    },
+    {
       "id": "ranked-the-highest-grossing-films-in-history",
       "title_en": "Ranked: The Highest-Grossing Films in History",
       "title_zh": "影史票房最高电影排行榜",
@@ -387,6 +597,34 @@
       "summary_en": "See more visuals like this on the  Voronoi  app.  Use This Visualization  Ranked: The Highest-Grossing Films in History  See visuals like this from many other data creators on our  Voronoi app  . Down...",
       "summary_zh": "请在Voronoi应用查看更多类似图表。本期可视化主题为“影史票房最高的电影排行榜”。欢迎浏览Voronoi应用，发现更多数据创作者的精彩图表。",
       "url": "https://www.visualcapitalist.com/ranked-the-highest-grossing-films-in-history/",
+      "icon": "📈",
+      "color": "#059669"
+    },
+    {
+      "id": "mapped-the-average-elevation-of-every-u-s-state",
+      "title_en": "Mapped: The Average Elevation of Every U.S. State",
+      "title_zh": "图示：美国各州平均海拔",
+      "author": "Dorothy Neufeld",
+      "source": "Visual Capitalist",
+      "source_key": "visualcapitalist",
+      "date": "2026-03-29",
+      "tags": [
+        "california",
+        "wyoming",
+        "infographic",
+        "visual-data",
+        "colorado",
+        "utah"
+      ],
+      "folder": "2026-03",
+      "files": {
+        "en": "mapped-the-average-elevation-of-every-u-s-state-en.md",
+        "analysis": "mapped-the-average-elevation-of-every-u-s-state-analysis.md",
+        "zh": "mapped-the-average-elevation-of-every-u-s-state-zh.md"
+      },
+      "summary_en": "See more visualizations like this on the  Voronoi  app.  Use This Visualization  Mapped: The Average Elevation of Every U.S. State  See visuals like this from many other data creators on our  Voronoi ...",
+      "summary_zh": "请在 Voronoi App 查看更多此类可视化作品。使用此图表：美国各州平均海拔地图。在 Voronoi 平台探索更多数据创作者的精彩内容。",
+      "url": "https://www.visualcapitalist.com/average-elevation-of-every-u-s-state/",
       "icon": "📈",
       "color": "#059669"
     },

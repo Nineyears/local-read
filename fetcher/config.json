@@ -38,10 +38,10 @@
   },
   "fetch": {
     "default_days": 7,
-    "max_articles_per_source": 5,
+    "max_articles_per_source": 10,
     "output_dir": "../articles",
     "data_file": "../data/articles.json",
-    "user_agent": "PrincipledReader/1.0 (Financial Article Aggregator)"
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
   },
   "schedule": {
     "interval_hours": 6,

@@ -91,9 +91,21 @@ def make_id(title):
 def get_session(config):
     s = requests.Session()
     s.headers.update({
-        "User-Agent": config["fetch"].get("user_agent", "PrincipledReader/1.0"),
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        "Accept-Language": "en-US,en;q=0.9,zh-CN;q=0.8",
+        "User-Agent": config["fetch"].get("user_agent",
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"),
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9,zh-CN;q=0.8,zh;q=0.7",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Cache-Control": "no-cache",
+        "Sec-Ch-Ua": '"Chromium";v="131", "Not_A Brand";v="24"',
+        "Sec-Ch-Ua-Mobile": "?0",
+        "Sec-Ch-Ua-Platform": '"macOS"',
+        "Sec-Fetch-Dest": "document",
+        "Sec-Fetch-Mode": "navigate",
+        "Sec-Fetch-Site": "none",
+        "Sec-Fetch-User": "?1",
+        "Upgrade-Insecure-Requests": "1",
     })
     return s
 
@@ -281,7 +293,10 @@ def fetch_apollo(config, session, date_from, date_to, max_articles):
         # 抓取文章全文
         content = ""
         try:
-            resp = session.get(link, timeout=30)
+            time.sleep(1)  # 礼貌延迟
+            resp = session.get(link, timeout=30, headers={
+                "Referer": "https://www.apolloacademy.com/",
+            })
             resp.raise_for_status()
             content = extract_article_text(resp.text)
         except Exception as e:
@@ -369,16 +384,30 @@ def fetch_visualcapitalist(config, session, date_from, date_to, max_articles):
         elif entry.get("summary"):
             raw_content = entry.summary
         
-        # 抓取全文页面（RSS 可能只有摘要）
-        full_content = ""
-        try:
-            resp = session.get(link, timeout=30)
-            resp.raise_for_status()
-            full_content = extract_article_text(resp.text)
-        except Exception as e:
-            log_warn(f"  无法获取全文 [{title[:40]}]: {e}")
-        
-        content = full_content if len(full_content) > len(raw_content) else raw_content
+        # Visual Capitalist RSS content:encoded 通常已包含完整文章（1万-8万字符）
+        # 网站有 Cloudflare 防护，直接用 RSS 内容更稳定
+        content = raw_content
+        if raw_content and len(raw_content) > 500:
+            # RSS 内容够丰富，直接用，不抓网页
+            pass
+        else:
+            # RSS 内容太短，尝试抓全文
+            try:
+                time.sleep(1.5)
+                resp = session.get(link, timeout=30, headers={
+                    "Referer": "https://www.visualcapitalist.com/",
+                })
+                resp.raise_for_status()
+                full_content = extract_article_text(resp.text)
+                if len(full_content) > len(raw_content):
+                    content = full_content
+            except requests.exceptions.HTTPError as e:
+                if e.response is not None and e.response.status_code == 403:
+                    log_warn(f"  全文被 Cloudflare 拦截，使用 RSS 内容 [{title[:40]}]")
+                else:
+                    log_warn(f"  无法获取全文 [{title[:40]}]: {e}")
+            except Exception as e:
+                log_warn(f"  无法获取全文 [{title[:40]}]: {e}")
         
         # 清理 HTML tags from RSS content
         if "<" in content:
